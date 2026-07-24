@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}
+Analyzing | PathPilot
+{% endblock %}
+
+{% block content %}
+
+<section class="analysis-page">
+
+    <div class="analysis-box">
+
+        <div class="loader"></div>
+
+        <h1>Analyzing Your Career Profile...</h1>
+
+        <p id="analysisText">
+            Understanding your interests...
+        </p>
+
+    </div>
+
+</section>
+
+<script>
+
+const messages = [
+
+"Understanding your interests...",
+
+"Analyzing your strengths...",
+
+"Matching careers with your personality...",
+
+"Building your personalized roadmap...",
+
+"Almost Ready..."
+
+];
+
+let i = 0;
+
+const text = document.getElementById("analysisText");
+
+const interval = setInterval(()=>{
+
+    i++;
+
+    if(i < messages.length){
+
+        text.textContent = messages[i];
+
+    }
+
+},900);
+
+setTimeout(()=>{
+
+    window.location.href="/result";
+
+},5000);
+
+</script>
+
+{% endblock %}

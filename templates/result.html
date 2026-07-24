@@ -1,0 +1,364 @@
+{% extends "base.html" %}
+
+{% block title %}
+Your Career Report | PathPilot
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/result.css') }}">
+<script src="{{ url_for('static', filename='js/careerEngine.js') }}"></script>
+
+<section class="result-page">
+
+    <div class="result-container">
+
+        <div class="result-header">
+
+            <span class="badge">🎉 Assessment Completed</span>
+
+            <h1>Your Personalized Career Report</h1>
+
+            <p>
+                Based on your assessment, PathPilot analyzed your interests,
+                personality, strengths and preferences to recommend the career
+                that best matches your profile.
+            </p>
+
+        </div>
+
+        <div class="report-grid">
+
+            <!-- LEFT SIDE -->
+
+            <div class="left-report">
+
+                <!-- Career Match -->
+
+                <div class="report-card">
+
+                    <h2>🏆 Best Career Match</h2>
+
+                    <div class="match-box">
+
+                        <div>
+
+                            <h3 id="topCareer">
+                                Loading...
+                            </h3>
+
+                            <p>
+                                Recommended based on your assessment.
+                            </p>
+
+                        </div>
+
+                        <div class="match-score">
+                            95%
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Career Overview -->
+
+                <div class="report-card">
+
+                    <h2>📖 Career Overview</h2>
+
+                    <p id="careerDescription">
+
+                        Loading...
+
+                    </p>
+
+                    <br>
+
+                    <div class="stats">
+
+                        <div class="stat-card">
+
+                            <h2 id="careerSalary">
+                                --
+                            </h2>
+
+                            <p>Average Salary</p>
+
+                        </div>
+
+                        <div class="stat-card">
+
+                            <h2 id="careerScope">
+                                --
+                            </h2>
+
+                            <p>Future Scope</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Skills -->
+
+                <div class="report-card">
+
+                    <h2>🧠 Key Skills Required</h2>
+
+                    <ul id="skillsList" class="career-list">
+
+                    </ul>
+
+                </div>
+
+                <!-- Strengths -->
+
+                <div class="report-card">
+
+                    <h2>💪 Your Strengths</h2>
+
+                    <ul class="career-list">
+
+                        <li>✔ Strong Interest Alignment</li>
+
+                        <li>✔ Curious Learner</li>
+
+                        <li>✔ Goal Oriented</li>
+
+                        <li>✔ Adaptable Personality</li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Skills To Develop -->
+
+                <div class="report-card">
+
+                    <h2>📈 Skills To Develop</h2>
+
+                    <div class="skill-item">
+
+                        <span>Communication</span>
+
+                        <div class="progress">
+
+                            <div class="progress-fill" style="width:75%;"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="skill-item">
+
+                        <span>Problem Solving</span>
+
+                        <div class="progress">
+
+                            <div class="progress-fill" style="width:88%;"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="skill-item">
+
+                        <span>Leadership</span>
+
+                        <div class="progress">
+
+                            <div class="progress-fill" style="width:65%;"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                                <!-- Top Recommendations -->
+
+                <div class="report-card">
+
+                    <h2>🎯 Top Career Recommendations</h2>
+
+                    <ul id="careerList" class="career-list">
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+
+            <div class="right-report">
+
+                <!-- Report Summary -->
+
+                <div class="report-card">
+
+                    <h2>📊 Report Summary</h2>
+
+                    <div class="stats">
+
+                        <div class="stat-card">
+
+                            <h2 id="careerCount">0</h2>
+
+                            <p>Career Matches</p>
+
+                        </div>
+
+                        <div class="stat-card">
+
+                            <h2>10</h2>
+
+                            <p>Questions</p>
+
+                        </div>
+
+                        <div class="stat-card">
+
+                            <h2 id="matchPercent">95%</h2>
+
+                            <p>Match Score</p>
+
+                        </div>
+
+                        <div class="stat-card">
+
+                            <h2>AI</h2>
+
+                            <p>Generated</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- AI Insight -->
+
+                <div class="report-card">
+
+                    <h2>🤖 AI Insight</h2>
+
+                    <p id="careerInsight">
+
+                        Loading AI insight...
+
+                    </p>
+
+                </div>
+
+                <!-- Next Steps -->
+
+                <div class="report-card">
+
+                    <h2>🚀 What's Next?</h2>
+
+                    <ul class="career-list">
+
+                        <li>📚 Follow your personalized roadmap</li>
+
+                        <li>🎓 Learn the required skills</li>
+
+                        <li>💼 Explore internships</li>
+
+                        <li>🤖 Chat with AI Mentor</li>
+
+                    </ul>
+
+                    <br>
+
+                    <a href="/roadmap" class="primary-btn">
+                        View Roadmap
+                    </a>
+
+                    <br><br>
+
+                    <button class="primary-btn" onclick="window.print()">
+                        📄 Download Report
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+const answers = JSON.parse(localStorage.getItem("careerAnswers")) || [];
+
+const result = calculateCareer(answers);
+
+document.getElementById("topCareer").textContent = result.career;
+
+document.querySelector(".match-score").textContent =
+result.match + "%";
+
+document.getElementById("matchPercent").textContent =
+result.match + "%";
+
+document.getElementById("careerCount").textContent = 5;
+
+document.getElementById("careerDescription").textContent =
+result.description;
+
+document.getElementById("careerSalary").textContent =
+result.salary;
+
+document.getElementById("careerScope").textContent =
+result.scope;
+
+const skills = document.getElementById("skillsList");
+
+skills.innerHTML = "";
+
+result.skills.forEach(skill=>{
+
+    const li=document.createElement("li");
+
+    li.innerHTML="✔ " + skill;
+
+    skills.appendChild(li);
+
+});
+
+const list=document.getElementById("careerList");
+
+list.innerHTML="";
+
+const sorted=Object.entries(result.scores)
+.sort((a,b)=>b[1]-a[1])
+.slice(0,5);
+
+sorted.forEach(item=>{
+
+    const li=document.createElement("li");
+
+    li.innerHTML="🎯 " + item[0];
+
+    list.appendChild(li);
+
+});
+
+document.getElementById("careerInsight").textContent =
+"Based on your interests, personality, learning style and career goals, PathPilot found that " +
+result.career +
+" is the strongest career match for you. Focus on developing the recommended skills and follow your personalized roadmap to increase your chances of success.";
+
+localStorage.setItem("bestCareer",result.career);
+
+localStorage.setItem("careerMatch",result.match);
+
+</script>
+
+{% endblock %}

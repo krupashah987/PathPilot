@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | PathPilot
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page">
+
+    <div class="dashboard-hero">
+
+        <div>
+
+            <span class="badge" id="welcomeBadge">👋 Welcome to PathPilot</span>
+
+            <h1>Your Career Dashboard</h1>
+
+            <p>
+                Track your progress, explore your career and continue your journey.
+            </p>
+
+        </div>
+
+        <a href="/career-assessment" class="primary-btn" id="topButton">
+            Start Assessment
+        </a>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-left">
+
+            <div class="panel hero-match">
+
+                <span>Your Best Career Match</span>
+
+                <h1 id="dashboardCareer">
+                    Take Assessment
+                </h1>
+
+                <h2 id="dashboardMatch">
+                    --
+                </h2>
+
+                <p>
+                    Complete the assessment to discover your best career path.
+                </p>
+
+                <a href="/result" class="primary-btn">
+                    View Career Report
+                </a>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Your Journey</h2>
+
+                <div class="journey-step">
+                    ✅ Career Assessment
+                </div>
+
+                <div class="journey-step">
+                    📈 AI Career Analysis
+                </div>
+
+                <div class="journey-step">
+                    🛣 Personalized Roadmap
+                </div>
+
+                <div class="journey-step">
+                    🎯 Start Learning
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-right">
+
+            <div class="panel">
+
+                <h2>Assessment Progress</h2>
+
+                <div class="progress">
+
+                    <div class="progress-fill" id="dashboardProgress" style="width:0%;"></div>
+
+                </div>
+
+                <br>
+
+                <p id="dashboardStatus">
+                    Not Completed
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Today's AI Insight</h2>
+
+                <p id="dashboardInsight">
+
+                    Complete your assessment to receive
+                    personalized career insights.
+
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Next Step</h2>
+
+                <a href="/career-assessment" class="primary-btn">
+                    Start Assessment
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+const career = localStorage.getItem("bestCareer");
+const match = localStorage.getItem("careerMatch");
+
+if(career){
+
+    document.getElementById("welcomeBadge").textContent =
+    "👋 Welcome Back";
+
+    document.getElementById("topButton").textContent =
+    "Retake Assessment";
+
+    document.getElementById("dashboardCareer").textContent =
+    career;
+
+    document.getElementById("dashboardMatch").textContent =
+    match + "% Match";
+
+    document.getElementById("dashboardProgress").style.width =
+    "100%";
+
+    document.getElementById("dashboardStatus").textContent =
+    "Assessment Completed";
+
+    document.getElementById("dashboardInsight").textContent =
+    "Based on your assessment, your strongest career match is " +
+    career +
+    ". Continue with your roadmap to build the required skills.";
+
+}else{
+
+    document.getElementById("dashboardCareer").textContent =
+    "Take Your Career Assessment";
+
+    document.getElementById("dashboardMatch").textContent =
+    "Not Started";
+
+    document.getElementById("dashboardProgress").style.width =
+    "0%";
+
+    document.getElementById("dashboardStatus").textContent =
+    "Assessment Pending";
+
+    document.getElementById("dashboardInsight").textContent =
+    "Complete the assessment to unlock your personalized career report, roadmap and AI mentor.";
+
+}
+
+</script>
+
+{% endblock %}

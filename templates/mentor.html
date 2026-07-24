@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+
+{% block title %}
+AI Mentor | PathPilot
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page">
+
+    <div class="dashboard-hero">
+
+        <div>
+
+            <span class="badge">🤖 AI Mentor</span>
+
+            <h1>Ask Anything About Your Career</h1>
+
+            <p>
+                Get career guidance, learning suggestions and roadmap advice.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <div id="chatBox" style="height:420px;overflow-y:auto;margin-bottom:25px;">
+
+            <div class="journey-step complete">
+                👋 Hello! I'm your AI Mentor. Ask me anything about your career.
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin:20px 0;">
+
+                <button class="primary-btn" onclick="quickQuestion('What skills should I learn?')">Skills</button>
+
+                <button class="primary-btn" onclick="quickQuestion('Recommend courses')">Courses</button>
+
+                <button class="primary-btn" onclick="quickQuestion('Internship tips')">Internship</button>
+
+                <button class="primary-btn" onclick="quickQuestion('Salary')">Salary</button>
+
+                <button class="primary-btn" onclick="quickQuestion('Roadmap')">Roadmap</button>
+
+            </div>
+
+        </div>
+
+        <div style="display:flex;gap:15px;">
+
+            <input
+                id="userInput"
+                type="text"
+                placeholder="Ask your career question..."
+                style="flex:1;padding:18px;border-radius:12px;border:1px solid #ddd;font-size:16px;">
+
+            <button class="primary-btn" onclick="sendMessage()">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+const career = localStorage.getItem("bestCareer") || "Software Engineer";
+
+function addMessage(sender,message){
+
+    const chat=document.getElementById("chatBox");
+
+    const cls=sender==="user"
+    ?"journey-step"
+    :"journey-step complete";
+
+    const icon=sender==="user"
+    ?"👤"
+    :"🤖";
+
+    chat.innerHTML+=`
+    <div class="${cls}">
+        ${icon} ${message}
+    </div>`;
+
+    chat.scrollTop=chat.scrollHeight;
+
+}
+
+function quickQuestion(question){
+
+    document.getElementById("userInput").value=question;
+
+    sendMessage();
+
+}
+
+function sendMessage(){
+
+    const input=document.getElementById("userInput");
+
+    const question=input.value.trim();
+
+    if(question==="") return;
+
+    addMessage("user",question);
+
+    input.value="";
+
+    const q=question.toLowerCase();
+
+    let reply="";
+
+    if(
+        q==="hi" ||
+        q==="hello" ||
+        q==="hey" ||
+        q.startsWith("hi ") ||
+        q.startsWith("hello ") ||
+        q.startsWith("hey ")
+    ){
+
+        reply=`Hello! 👋 Your recommended career is <b>${career}</b>. Ask me about skills, salary, roadmap, projects or internships.`;
+
+    }
+
+    else if(q.includes("career")){
+
+        reply=`Your best career match is <b>${career}</b>.`;
+
+    }
+
+    else if(q.includes("roadmap")){
+
+        reply="Complete your roadmap step by step. Learn the basics first, then build projects.";
+
+    }
+
+    else if(q.includes("skill")){
+
+        reply="Focus on technical skills, communication, teamwork and problem solving.";
+
+    }
+
+    else if(q.includes("course")){
+
+        reply="Use Coursera, freeCodeCamp, Udemy and YouTube to learn.";
+
+    }
+
+    else if(q.includes("salary")){
+
+        reply="Salary depends on skills, company, city and experience.";
+
+    }
+
+    else if(q.includes("internship")){
+
+        reply="Build projects, create a resume and LinkedIn profile, then start applying.";
+
+    }
+
+    else if(q.includes("project")){
+
+        reply="Build at least 3-5 real-world projects related to your career.";
+
+    }
+
+    else if(q.includes("resume")){
+
+        reply="Keep your resume one page and highlight your projects and skills.";
+
+    }
+
+    else if(q.includes("interview")){
+
+        reply="Practice aptitude, communication and technical interview questions.";
+
+    }
+
+    else if(q.includes("thank")){
+
+        reply="You're welcome! 😊";
+
+    }
+
+    else{
+                switch(career){
+
+            case "Data Scientist":
+                reply="To become a Data Scientist, learn Python → SQL → Statistics → Machine Learning → Build Projects → Internship.";
+                break;
+
+            case "Doctor":
+                reply="Prepare for NEET, complete MBBS, complete internship and then choose your specialization.";
+                break;
+
+            case "Investment Banker":
+                reply="Master Finance, Excel, Financial Modelling and gain internship experience.";
+                break;
+
+            case "UI/UX Designer":
+                reply="Learn Figma, UX Research, Wireframing, Prototyping and build a strong portfolio.";
+                break;
+
+            case "AI Engineer":
+                reply="Learn Python, Mathematics, Machine Learning, Deep Learning and build AI applications.";
+                break;
+
+            case "Software Engineer":
+                reply="Learn Programming, DSA, Web Development and build multiple real-world projects.";
+                break;
+
+            default:
+                reply="Ask me about your skills, roadmap, salary, internships, projects or courses.";
+
+        }
+
+    }
+
+    addMessage("ai","⏳ Thinking...");
+
+    setTimeout(function(){
+
+        const chat=document.getElementById("chatBox");
+
+        chat.lastElementChild.remove();
+
+        addMessage("ai",reply);
+
+    },800);
+
+}
+
+document.getElementById("userInput").addEventListener("keypress",function(e){
+
+    if(e.key==="Enter"){
+
+        sendMessage();
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

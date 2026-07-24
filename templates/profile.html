@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}
+Profile | PathPilot
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page">
+
+    <div class="dashboard-hero">
+
+        <div>
+
+            <span class="badge">👤 My Profile</span>
+
+            <h1>Student Profile</h1>
+
+            <p>
+                Track your career journey and achievements.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-left">
+
+            <div class="panel">
+
+                <h2>Personal Information</h2>
+
+                <p><b>Name:</b> <span id="profileName">Guest User</span></p>
+
+                <p><b>Career Match:</b> <span id="profileCareer">Not Available</span></p>
+
+                <p><b>Assessment:</b> <span id="assessmentStatus">Not Completed</span></p>
+
+                <p><b>Roadmap:</b> <span id="roadmapStatus">Locked</span></p>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Achievements</h2>
+
+                <ul class="career-list" id="achievementList">
+
+                    <li>🚀 Start your career assessment to unlock achievements.</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard-right">
+
+            <div class="panel">
+
+                <h2>Quick Actions</h2>
+
+                <a href="/career-assessment" class="primary-btn">
+                    Take Assessment
+                </a>
+
+                <br><br>
+
+                <a href="/mentor" class="primary-btn">
+                    Talk to AI Mentor
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+const career = localStorage.getItem("bestCareer");
+
+if(career){
+
+    document.getElementById("profileCareer").textContent = career;
+
+    document.getElementById("assessmentStatus").textContent =
+    "Completed";
+
+    document.getElementById("roadmapStatus").textContent =
+    "Active";
+
+    document.getElementById("achievementList").innerHTML = `
+        <li>🏆 Assessment Completed</li>
+        <li>🎯 Career Report Generated</li>
+        <li>🛣 Roadmap Started</li>
+    `;
+
+}
+
+</script>
+
+{% endblock %}

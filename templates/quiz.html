@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}
+Career Assessment | PathPilot
+{% endblock %}
+
+{% block content %}
+
+<section class="assessment-page">
+
+    <div class="assessment-container">
+
+        <div class="assessment-left">
+
+            <span class="badge" id="questionCount">
+                Question 1 of 15
+            </span>
+
+            <h1 id="question">
+                Which stage are you currently in?
+            </h1>
+
+            <p id="questionDesc">
+                Select the option that best describes you.
+            </p>
+
+            <div id="options">
+
+                <div class="option-card">
+                    <input type="radio" id="o1" name="answer">
+                    <label for="o1">School Student</label>
+                </div>
+
+                <div class="option-card">
+                    <input type="radio" id="o2" name="answer">
+                    <label for="o2">Junior College</label>
+                </div>
+
+                <div class="option-card">
+                    <input type="radio" id="o3" name="answer">
+                    <label for="o3">College Student</label>
+                </div>
+
+                <div class="option-card">
+                    <input type="radio" id="o4" name="answer">
+                    <label for="o4">Graduate / Working Professional</label>
+                </div>
+
+            </div>
+
+            <br>
+
+            <button class="primary-btn" id="nextBtn">
+                Next →
+            </button>
+
+        </div>
+
+        <div class="assessment-right">
+
+            <div class="assessment-card">
+
+                <h3>Your Progress</h3>
+
+                <div class="progress">
+
+                    <div class="progress-fill" id="progressBar" style="width:7%;"></div>
+
+                </div>
+
+                <br>
+
+                <h3>Assessment Tips</h3>
+
+                <ul>
+
+                    <li>✔ Answer honestly.</li>
+
+                    <li>✔ There are no right or wrong answers.</li>
+
+                    <li>✔ AI uses your interests and goals.</li>
+
+                    <li>✔ Takes less than 5 minutes.</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
